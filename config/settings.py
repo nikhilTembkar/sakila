@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-yzait%qf9x13f%^ztt7b%=(x0q22xy3y8ww)ksw#kmo%(mjwl)'
+SECRET_KEY = 'django-insecure-80j@anrf_1%8nah&#i&na4w8qk(gt^uv07m6_0zt3yxu63^=40'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -38,12 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Third-Party Apps
     'rest_framework',
-    'corsheaders',
-    
-    # Local Apps
-    'sakila',
+    'api',
 ]
 
 MIDDLEWARE = [
@@ -54,7 +50,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -85,7 +80,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'sakila',
         'USER': 'root',
-        'PASSWORD': 'rootpassword',
+        'PASSWORD': 'NewPassword123!',
         'HOST': '127.0.0.1',  # Or the IP address of your MySQL server
         'PORT': '3306',       # Default MySQL port
     }
@@ -127,20 +122,3 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
-
-# Add this block at the very bottom of settings.py
-REST_FRAMEWORK = {
-    # Sensible defaults: Use Django's standard permissions architecture
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny', # Change to IsAuthenticated later
-    ],
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 10,
-}
-
-# Add this at the very bottom of settings.py
-# React usually runs on port 5173 (Vite) or 3000. This white-lists it.
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://localhost:3000",
-]

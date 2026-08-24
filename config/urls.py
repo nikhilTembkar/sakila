@@ -19,5 +19,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('sakila.urls')), # Hooks up your new API routes
+    path('api/', include('api.urls')),
 ]
